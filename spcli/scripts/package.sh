@@ -1,14 +1,19 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-version=${1:?Usage: scripts/package.sh 0.1.0 OWNER/REPO}
-repo=${2:?Expected OWNER/REPO}
+version=${1:?Usage: scripts/package.sh VERSION [OWNER/REPO]}
+repo=${2:-StreetCornelia/tools}
 printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || exit 2
 printf '%s\n' "$repo" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' || exit 2
 export CGO_ENABLED=0 COPYFILE_DISABLE=1
 go test ./...
 go vet ./...
-out="$PWD/dist/v$version"
+tag="spcli-v$version"
+# The first release predates the shared tools repository.
+if [ "$version" = "0.1.0" ]; then
+  tag="v$version"
+fi
+out="$PWD/dist/$tag"
 mkdir -p "$out"
 tmp=$(mktemp -d)
 trap 'rm "$tmp/spcli" "$tmp/spcli.exe" 2>/dev/null || true; rmdir "$tmp"' EXIT
@@ -24,16 +29,16 @@ base="https://github.com/$repo"
 cat > spcli.rb <<RUBY
 class Spcli < Formula
   desc "Forward commands to the Spotify desktop CLI"
-  homepage "$base"
+  homepage "$base/tree/main/spcli"
   version "$version"
 
   on_arm do
-    url "$base/releases/download/v$version/spcli_${version}_darwin_arm64.tar.gz"
+    url "$base/releases/download/$tag/spcli_${version}_darwin_arm64.tar.gz"
     sha256 "$(awk '/darwin_arm64/ {print $1}' SHA256SUMS)"
   end
 
   on_intel do
-    url "$base/releases/download/v$version/spcli_${version}_darwin_amd64.tar.gz"
+    url "$base/releases/download/$tag/spcli_${version}_darwin_amd64.tar.gz"
     sha256 "$(awk '/darwin_amd64/ {print $1}' SHA256SUMS)"
   end
 
