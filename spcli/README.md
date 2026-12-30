@@ -12,11 +12,11 @@ spcli --help
 spcli status --format json
 ```
 
-也可从 [spcli 0.1.0](https://github.com/StreetCornelia/tools/releases/tag/v0.1.0) 下载 darwin 压缩包。Apple 芯片选 arm64，Intel 选 amd64。解压后运行 `./spcli --help`。
+也可从 [spcli 0.1.0](https://github.com/StreetCornelia/brew-tools/releases/tag/v0.1.0) 下载 darwin 压缩包。Apple 芯片选 arm64，Intel 选 amd64。解压后运行 `./spcli --help`。
 
 ### Windows
 
-从 [spcli 0.1.0](https://github.com/StreetCornelia/tools/releases/tag/v0.1.0) 下载 windows ZIP。Intel 和 AMD 的 64 位电脑选 amd64，Windows on Arm 选 arm64。解压后在该目录打开 PowerShell。
+从 [spcli 0.1.0](https://github.com/StreetCornelia/brew-tools/releases/tag/v0.1.0) 下载 windows ZIP。Intel 和 AMD 的 64 位电脑选 amd64，Windows on Arm 选 arm64。解压后在该目录打开 PowerShell。
 
 ```powershell
 .\spcli.exe --help
@@ -69,7 +69,7 @@ macOS 和 Linux 用 `syscall.Exec` 替换当前进程。[Go 在 Windows 上不�
 
 在 `spcli/` 目录运行 `./scripts/package.sh 0.2.0`（以 0.2.0 为例）。脚本执行测试和静态检查，生成 macOS、Windows 各两种架构的压缩包、校验文件和 Homebrew 配方，不会自动上传。
 
-1. 将本页的下载链接更新到新版本。使用标签 `spcli-v0.2.0` 在 [tools](https://github.com/StreetCornelia/tools/releases) 发布 `dist/spcli-v0.2.0/` 下的四个压缩包和 `SHA256SUMS`。
+1. 将本页的下载链接更新到新版本。使用标签 `spcli-v0.2.0` 在 [brew-tools](https://github.com/StreetCornelia/brew-tools/releases) 发布 `dist/spcli-v0.2.0/` 下的四个压缩包和 `SHA256SUMS`。
 2. 下载并核对发布文件后，用同一目录的 `spcli.rb` 更新 [Tap 配方](https://github.com/StreetCornelia/homebrew-tap/blob/main/Formula/spcli.rb)。
 
 最早发布的 0.1.0 保留原标签 `v0.1.0` 和原始压缩包。

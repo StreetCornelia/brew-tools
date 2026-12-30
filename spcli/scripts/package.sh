@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 version=${1:?Usage: scripts/package.sh VERSION [OWNER/REPO]}
-repo=${2:-StreetCornelia/tools}
+repo=${2:-StreetCornelia/brew-tools}
 printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || exit 2
 printf '%s\n' "$repo" | grep -Eq '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' || exit 2
 export CGO_ENABLED=0 COPYFILE_DISABLE=1
